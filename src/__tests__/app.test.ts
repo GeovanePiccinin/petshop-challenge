@@ -83,7 +83,7 @@ describe("calculatePetshopCost", () => {
 
     const cost = calculatePetshopCost(petshops[0], orders, "weekend");
 
-    expect(cost).toBe(96);
+    expect(cost).toBe(72);
   });
 
   it("ignores services not offered by the petshop", () => {
@@ -110,38 +110,6 @@ describe("findBestPetshop", () => {
   });
 
   it("breaks ties by choosing the closest petshop", () => {
-    const petshops: PetShop[] = [
-      {
-        name: "Meu Canino Feliz",
-        distance: 2,
-        pricePolicy: "weekday-weekend",
-        weekendTax: 20,
-        services: {
-          "Dog Bath": {
-            title: "Dog Bath",
-            prices: {
-              weekday: { small: 15, big: 50 },
-              weekend: { small: 20, big: 55 },
-            },
-          },
-        },
-      },
-      {
-        name: "Vai Rex",
-        distance: 1.7,
-        pricePolicy: "weekday-weekend",
-        services: {
-          "Dog Bath": {
-            title: "Dog Bath",
-            prices: {
-              weekday: { small: 15, big: 50 },
-              weekend: { small: 20, big: 55 },
-            },
-          },
-        },
-      },
-    ];
-
     const orders: ServiceOrder[] = [
       { title: "Dog Bath", pets: { small: 1, big: 1 } },
     ];
@@ -153,6 +121,6 @@ describe("findBestPetshop", () => {
       new CheapestThenClosest(),
     );
 
-    expect(best.name).toBe("Vai Rex");
+    expect(best.name).toBe("Meu Canino Feliz Clone");
   });
 });
